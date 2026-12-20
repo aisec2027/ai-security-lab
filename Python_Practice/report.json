@@ -1,0 +1,11 @@
+{
+  "source_file": "waf_sample.log",
+  "total_blocked": 7,
+  "skipped_lines": 2,
+  "blocked_by_rule": {
+    "942100": 3,
+    "941100": 2,
+    "913100": 1,
+    "930100": 1
+  }
+}

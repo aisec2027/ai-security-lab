@@ -1,3 +1,5 @@
+import json  # normally this goes at the very top of the file
+
 def count_blocked(path):
     counts = {}
     skipped = 0
@@ -14,6 +16,15 @@ def count_blocked(path):
     return counts, skipped
 
 counts, skipped = count_blocked("waf_sample.log")
-for rule, n in counts.items():
-    print(rule, n)
-print("Total blocked:", sum(counts.values()), "Skipped Lines:", skipped)
+
+report = {
+    "source_file": "waf_sample.log",
+    "total_blocked": sum(counts.values()),
+    "skipped_lines": skipped,
+    "blocked_by_rule": counts,
+}
+
+with open("report.json", "w") as out:
+    json.dump(report, out, indent=2)
+
+print("Report written to report.json")
